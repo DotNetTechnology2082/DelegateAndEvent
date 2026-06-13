@@ -1,21 +1,19 @@
 ﻿using System;
 
-// Delegate Declaration
-public delegate void ResultNotificationHandler(bool isPassed);
+// Delegate
+public delegate void ResultNotification(bool isPassed);
 
 // Publisher Class
 class ResultPublisher
 {
-    // Event Declaration
-    public event ResultNotificationHandler ResultPublished;
+    public event ResultNotification ResultPublished;
 
     public void EvaluateResult(int marks)
     {
-        bool isPassed = marks >= 40;
-
         Console.WriteLine("\nResult Published");
 
-        // Trigger Event
+        bool isPassed = marks >= 40;
+
         if (ResultPublished != null)
         {
             ResultPublished(isPassed);
@@ -24,9 +22,8 @@ class ResultPublisher
 }
 
 // Subscriber Class
-class ResultSubscriber
+class ResultHandler
 {
-    // Event Handler Method
     public void ShowResult(bool isPassed)
     {
         if (isPassed)
@@ -46,22 +43,21 @@ class Program
     static void Main(string[] args)
     {
         Console.Write("Enter Student ID: ");
-        int studentId = Convert.ToInt32(Console.ReadLine());
+        int id = Convert.ToInt32(Console.ReadLine());
 
         Console.Write("Enter Student Name: ");
-        string studentName = Console.ReadLine();
+        string name = Console.ReadLine();
 
         Console.Write("Enter Marks: ");
         int marks = Convert.ToInt32(Console.ReadLine());
 
-        // Create Objects
         ResultPublisher publisher = new ResultPublisher();
-        ResultSubscriber subscriber = new ResultSubscriber();
+        ResultHandler handler = new ResultHandler();
 
-        // Subscribe Event
-        publisher.ResultPublished += subscriber.ShowResult;
+        // Subscribe event
+        publisher.ResultPublished += handler.ShowResult;
 
-        // Evaluate Result and Raise Event
+        // Evaluate and trigger event
         publisher.EvaluateResult(marks);
 
         Console.ReadKey();
